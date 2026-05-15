@@ -1,0 +1,13 @@
+build/
+cmake-build-*/
+
+tmp/
+tmp_test/
+*.bin
+
+CMakeUserPresets.json
+
+.vscode/
+.idea/
+*.swp
+*.swo

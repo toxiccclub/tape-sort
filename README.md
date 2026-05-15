@@ -38,6 +38,30 @@ cmake --build build
 - `output_file` — sorted result, same format
 - `config_file` — optional; defaults to `config/tape_config.txt`
 
+## Example
+
+```bash
+# 1. Create input tape: 5, -3, 99, 0, 1
+python3 -c "
+import struct
+data = [5, -3, 99, 0, 1]
+with open('input.bin', 'wb') as f:
+    f.write(struct.pack('<5i', *data))
+"
+
+# 2. Sort
+./build/tape_sort input.bin output.bin config/tape_config.txt
+
+# 3. Read result
+python3 -c "
+import struct
+with open('output.bin', 'rb') as f:
+    data = f.read()
+print(list(struct.unpack(f'<{len(data)//4}i', data)))
+"
+# [-3, 0, 1, 5, 99]
+```
+
 ## Tests
 
 ```bash
